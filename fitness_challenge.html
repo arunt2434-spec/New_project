@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Your Ultimate Fitness Companion 🔥</title>
+    
+    <!-- DISTINCTIVE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CHART.JS FOR BEAUTIFUL CHARTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    
+    <style>
+        :root {
+            /* VIBRANT COLOR PALETTE */
+            --electric-blue: #00d4ff;
+            --neon-pink: #ff0080;
+            --laser-green: #00ff9d;
+            --sunset-orange: #ff6b35;
+            --deep-purple: #6b2aff;
+            --midnight: #0a0e27;
+            --dark-navy: #141b3d;
+            --charcoal: #1a1f3a;
+            --glow-yellow: #ffd700;
+            --text-white: #ffffff;
+            --text-gray: #a0a8c9;
+            
+            /* SPACING */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--midnight);
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* ANIMATED GRADIENT BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(107, 42, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, rgba(255, 0, 128, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundPulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* FLOATING PARTICLES */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           LOGIN / SIGNUP PAGE STYLES
+        ======================================== */
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+        }
+
+        .auth-card {
+            background: linear-gradient(135deg, var(--dark-navy), var(--charcoal));
+            border-radius: 30px;
+            padding: var(--space-2xl);
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--electric-blue), var(--laser-green));
+            animation: borderFlow 3s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .auth-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, var(--neon-pink), var(--electric-blue), var(--laser-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-md);
+            letter-spacing: -2px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: var(--space-xl);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: var(--space-md);
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-white);
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .btn {
+            padding: var(--space-md) var(--space-xl);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Nunito', sans-serif;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-pink), var(--deep-purple));
+            color: var(--text-white);
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 128, 0.6);
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: var(--space-lg);
+            color: var(--text-gray);
+        }
+
+        .auth-toggle a {
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .auth-toggle a:hover {
+            color: var(--laser-green);
+        }
+
+        /* ========================================
+           MAIN APP STYLES
+        ======================================== */
+        
+        .app-container {
+            display: none;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+        
+        /* HEADER */
+        header {
+            background: rgba(20, 27, 61, 0.8);
+            /* backdrop-filter: blur(20px); */
+            padding: var(--space-md) var(--space-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, var(--neon-pink), var(--electric-blue), var(--laser-green)) 1;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+        
+        .logo {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--dark-navy);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 10px rgba(255, 0, 128, 0.5)); }
+            50% { filter: brightness(1.2) drop-shadow(0 0 20px rgba(0, 212, 255, 0.8)); }
+        }
+        
+        nav {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+        
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            padding: var(--space-xs) var(--space-sm);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--electric-blue));
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            background: rgba(0, 0, 0, 0.3);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-pink), var(--electric-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 128, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+
+        /* WELCOME BANNER */
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(107, 42, 255, 0.2), rgba(0, 212, 255, 0.2));
+            border-radius: 30px;
+            padding: var(--space-xl);
+            margin-bottom: var(--space-xl);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            background: linear-gradient(135deg, var(--laser-green), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-banner p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+        }
+
+        /* RECOMMENDATIONS SECTION */
+        .recommendations-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-pink), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-sm);
+            letter-spacing: -2px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, var(--dark-navy), var(--charcoal));
+            border-radius: 30px;
+            padding: var(--space-xl);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .recommendation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--electric-blue), var(--laser-green));
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+        }
+
+        .recommendation-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: var(--space-md);
+            color: var(--text-white);
+        }
+
+        .recommendation-list {
+            list-style: none;
+        }
+
+        .recommendation-list li {
+            padding: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid var(--laser-green);
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-list li:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        /* FRIENDS SECTION */
+        .friends-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .friends-tabs {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: var(--space-md) var(--space-xl);
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-white);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--neon-pink), var(--deep-purple));
+            border-color: var(--neon-pink);
+            box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .friend-card {
+            background: linear-gradient(135deg, var(--dark-navy), var(--charcoal));
+            border-radius: 25px;
+            padding: var(--space-lg);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .friend-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--laser-green));
+        }
+
+        .friend-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .friend-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .friend-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--electric-blue), var(--laser-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .friend-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .friend-status {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .friend-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+            margin: var(--space-md) 0;
+        }
+
+        .friend-stat {
+            background: rgba(0, 0, 0, 0.3);
+            padding: var(--space-sm);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .friend-stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--laser-green);
+            display: block;
+        }
+
+        .friend-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        .friend-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .btn-small {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.9rem;
+            border-radius: 25px;
+            flex: 1;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, var(--laser-green), #00cc7a);
+            color: var(--midnight);
+        }
+
+        .btn-reject {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .btn-add-friend {
+            background: linear-gradient(135deg, var(--electric-blue), var(--deep-purple));
+            color: var(--text-white);
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* LEADERBOARD */
+        .leaderboard-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .leaderboard-container {
+            background: linear-gradient(135deg, var(--dark-navy), var(--charcoal));
+            border-radius: 30px;
+            padding: var(--space-xl);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leaderboard-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--glow-yellow), var(--sunset-orange), var(--neon-pink));
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            border-color: var(--electric-blue);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .leaderboard-rank {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 3px solid var(--text-gray);
+        }
+
+        .leaderboard-rank.gold {
+            background: linear-gradient(135deg, var(--glow-yellow), var(--sunset-orange));
+            color: var(--midnight);
+            border-color: var(--glow-yellow);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .leaderboard-rank.silver {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            color: var(--midnight);
+            border-color: #c0c0c0;
+        }
+
+        .leaderboard-rank.bronze {
+            background: linear-gradient(135deg, #cd7f32, #b8860b);
+            color: var(--text-white);
+            border-color: #cd7f32;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .leaderboard-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--electric-blue), var(--laser-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+        }
+
+        .leaderboard-score {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--laser-green), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .leader-badge {
+            background: linear-gradient(135deg, var(--glow-yellow), var(--sunset-orange));
+            color: var(--midnight);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* STATS GRID */
+        .stats-section {
+            margin-bottom: var(--space-2xl);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(107, 42, 255, 0.1), rgba(0, 212, 255, 0.1));
+            border: 2px solid transparent;
+            border-radius: 25px;
+            padding: var(--space-xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            /* backdrop-filter: blur(10px); */
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--electric-blue);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-sm);
+            display: block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--laser-green), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: var(--space-xs);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* NUTRITION CALCULATOR STYLES */
+        .nutrition-section {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .nutrition-calculator {
+            background: linear-gradient(135deg, var(--dark-navy), var(--charcoal));
+            border-radius: 30px;
+            padding: var(--space-xl);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nutrition-calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--laser-green), var(--electric-blue), var(--neon-pink));
+        }
+
+        .nutrition-search {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+        }
+
+        .nutrition-search input {
+            flex: 1;
+            min-width: 250px;
+            padding: var(--space-md) var(--space-lg);
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            color: var(--text-white);
+            font-size: 1.1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .nutrition-search input:focus {
+            outline: none;
+            border-color: var(--laser-green);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .nutrition-search input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .btn-search {
+            padding: var(--space-md) var(--space-xl);
+            background: linear-gradient(135deg, var(--laser-green), var(--electric-blue));
+            border: none;
+            border-radius: 50px;
+            color: var(--midnight);
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.4);
+        }
+
+        .btn-search:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .nutrition-results {
+            display: none;
+        }
+
+        .nutrition-results.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .food-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            background: linear-gradient(135deg, var(--laser-green), var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .serving-info {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: var(--space-xl);
+            font-size: 1.1rem;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .nutrient-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: var(--space-lg);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nutrient-card:hover {
+            border-color: var(--electric-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .nutrient-card.calories {
+            border-color: var(--sunset-orange);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 0, 128, 0.1));
+        }
+
+        .nutrient-card.protein {
+            border-color: var(--neon-pink);
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(107, 42, 255, 0.1));
+        }
+
+        .nutrient-card.carbs {
+            border-color: var(--electric-blue);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 157, 0.1));
+        }
+
+        .nutrient-card.fat {
+            border-color: var(--glow-yellow);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 53, 0.1));
+        }
+
+        .nutrient-card.water {
+            border-color: var(--electric-blue);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 100, 200, 0.1));
+        }
+
+        .nutrient-card.fiber {
+            border-color: var(--laser-green);
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.1), rgba(0, 200, 100, 0.1));
+        }
+
+        .nutrient-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        .nutrient-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-white);
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+
+        .nutrient-unit {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+
+        .nutrient-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .nutrition-loading {
+            text-align: center;
+            padding: var(--space-xl);
+            display: none;
+        }
+
+        .nutrition-loading.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--laser-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-md);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .nutrition-error {
+            text-align: center;
+            padding: var(--space-lg);
+            color: var(--neon-pink);
+            display: none;
+        }
+
+        .nutrition-error.active {
+            display: block;
+        }
+
+        /* HIDDEN CLASS */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .friends-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* FADE IN UP ANIMATION */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FLOATING PARTICLES -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+
+    <!-- ========================================
+         LOGIN / SIGNUP PAGE
+    ======================================== -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-logo">FITQUEST</div>
+            <p class="auth-subtitle" id="authSubtitle">Start your fitness journey today!</p>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">📧 Email</label>
+                    <input type="email" id="loginEmail" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">🔒 Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span style="position: relative; z-index: 1;">🚀 Login</span>
+                </button>
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form id="signupForm" class="hidden">
+                <div class="form-group">
+                    <label for="signupName">👤 Full Name</label>
+                    <input type="text" id="signupName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">📧 Email</label>
+                    <input type="email" id="signupEmail" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">🔒 Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupWeight">⚖️ Current Weight (kg)</label>
+                    <input type="number" id="signupWeight" placeholder="70" min="30" max="300" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupGoal">🎯 Fitness Goal</label>
+                    <select id="signupGoal" required>
+                        <option value="">Select your goal</option>
+                        <option value="lose-weight">🔥 Lose Weight</option>
+                        <option value="build-muscle">💪 Build Muscle</option>
+                        <option value="get-fit">⚡ Get Fit & Healthy</option>
+                        <option value="increase-stamina">🏃 Increase Stamina</option>
+                        <option value="tone-body">✨ Tone & Shape Body</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupBodyType">🧍 Desired Body Type</label>
+                    <select id="signupBodyType" required>
+                        <option value="">Select desired body type</option>
+                        <option value="lean">🏃 Lean & Athletic</option>
+                        <option value="muscular">💪 Muscular & Strong</option>
+                        <option value="toned">✨ Toned & Defined</option>
+                        <option value="balanced">⚖️ Balanced & Healthy</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span style="position: relative; z-index: 1;">✨ Create Account</span>
+                </button>
+            </form>
+
+            <div class="auth-toggle">
+                <span id="toggleText">Don't have an account?</span>
+                <a id="toggleLink">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MAIN APP CONTAINER
+    ======================================== -->
+    <div class="app-container" id="appContainer">
+        <!-- HEADER -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <img src="WhatsApp Image 2026-01-31 at 11.49.31 AM.jpeg" alt="FitQuest Logo">
+                </div>
+                <nav>
+                    <a onclick="scrollToSection('nutrition')">🍎 Nutrition</a>
+                    <a onclick="scrollToSection('recommendations')">💪 My Plan</a>
+                    <a onclick="scrollToSection('friends')">👥 Friends</a>
+                    <a onclick="scrollToSection('leaderboard')">🏆 Leaderboard</a>
+                    <a onclick="scrollToSection('stats')">📊 Stats</a>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">J</div>
+                    <span id="userName">John Doe</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <div class="container">
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner">
+                <h2 id="welcomeTitle">Welcome back, Champion! 🔥</h2>
+                <p id="welcomeMessage">Your personalized fitness plan is ready. Let's crush those goals today!</p>
+            </div>
+
+            <!-- STATS SECTION -->
+            <section class="stats-section" id="stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="totalChallenges">12</span>
+                        <span class="stat-label">Total Workouts</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-value" id="completedChallenges">8</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="currentStreak">15</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">⚡</span>
+                        <span class="stat-value" id="totalPoints">1250</span>
+                        <span class="stat-label">Total Points</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NUTRITION CALCULATOR -->
+            <section class="nutrition-section" id="nutrition">
+                <div class="section-header">
+                    <h2 class="section-title">Fuel Your Body 🍎</h2>
+                    <p class="section-subtitle">Search for any food to see its detailed nutritional breakdown</p>
+                </div>
+
+                <div class="nutrition-calculator">
+                    <div class="nutrition-search">
+                        <input type="text" id="foodSearch" placeholder="Example: '100g chicken breast' or '2 bananas'">
+                        <button id="searchBtn" class="btn-search">🔍 Analyze Food</button>
+                    </div>
+
+                    <div id="nutritionLoading" class="nutrition-loading">
+                        <div class="loading-spinner"></div>
+                        <p>Analyzing nutritional data...</p>
+                    </div>
+
+                    <div id="nutritionError" class="nutrition-error">
+                        ❌ Could not find nutritional data for this food. Try being more specific!
+                    </div>
+
+                    <div id="nutritionResults" class="nutrition-results">
+                        <h3 id="resultFoodName" class="food-name">Chicken Breast</h3>
+                        <p id="resultServing" class="serving-info">Per 100g serving</p>
+
+                        <div class="nutrition-grid">
+                            <div class="nutrient-card calories">
+                                <span class="nutrient-icon">🔥</span>
+                                <span id="valCalories" class="nutrient-value">165</span>
+                                <span class="nutrient-label">Calories</span>
+                            </div>
+                            <div class="nutrient-card protein">
+                                <span class="nutrient-icon">💪</span>
+                                <span id="valProtein" class="nutrient-value">31</span>
+                                <span class="nutrient-unit">g</span>
+                                <span class="nutrient-label">Protein</span>
+                            </div>
+                            <div class="nutrient-card carbs">
+                                <span class="nutrient-icon">🍞</span>
+                                <span id="valCarbs" class="nutrient-value">0</span>
+                                <span class="nutrient-unit">g</span>
+                                <span class="nutrient-label">Carbs</span>
+                            </div>
+                            <div class="nutrient-card fat">
+                                <span class="nutrient-icon">🥑</span>
+                                <span id="valFat" class="nutrient-value">3.6</span>
+                                <span class="nutrient-unit">g</span>
+                                <span class="nutrient-label">Fats</span>
+                            </div>
+                            <div class="nutrient-card water">
+                                <span class="nutrient-icon">💧</span>
+                                <span id="valWater" class="nutrient-value">65</span>
+                                <span class="nutrient-unit">g</span>
+                                <span class="nutrient-label">Water Content</span>
+                            </div>
+                            <div class="nutrient-card fiber">
+                                <span class="nutrient-icon">🥦</span>
+                                <span id="valFiber" class="nutrient-value">0</span>
+                                <span class="nutrient-unit">g</span>
+                                <span class="nutrient-label">Fiber</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PERSONALIZED RECOMMENDATIONS -->
+            <section class="recommendations-section" id="recommendations">
+                <div class="section-header">
+                    <h2 class="section-title">Your Personalized Plan</h2>
+                    <p class="section-subtitle">Custom exercise & diet recommendations based on your goals</p>
+                </div>
+
+                <div class="recommendations-grid">
+                    <!-- EXERCISE PLAN -->
+                    <div class="recommendation-card">
+                        <h3 class="recommendation-title">💪 Exercise Plan</h3>
+                        <ul class="recommendation-list" id="exerciseList">
+                            <!-- Dynamically filled -->
+                        </ul>
+                    </div>
+
+                    <!-- DIET PLAN -->
+                    <div class="recommendation-card">
+                        <h3 class="recommendation-title">🥗 Diet Plan</h3>
+                        <ul class="recommendation-list" id="dietList">
+                            <!-- Dynamically filled -->
+                        </ul>
+                    </div>
+
+                    <!-- TIPS & MOTIVATION -->
+                    <div class="recommendation-card">
+                        <h3 class="recommendation-title">💡 Pro Tips</h3>
+                        <ul class="recommendation-list" id="tipsList">
+                            <!-- Dynamically filled -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRIENDS SECTION -->
+            <section class="friends-section" id="friends">
+                <div class="section-header">
+                    <h2 class="section-title">Connect & Compete</h2>
+                    <p class="section-subtitle">Challenge your friends and stay motivated together!</p>
+                </div>
+
+                <div class="friends-tabs">
+                    <button class="tab-btn active" onclick="switchTab('my-friends')">👥 My Friends</button>
+                    <button class="tab-btn" onclick="switchTab('find-friends')">🔍 Find Friends</button>
+                    <button class="tab-btn" onclick="switchTab('requests')">📬 Requests <span id="requestCount">(2)</span></button>
+                </div>
+
+                <!-- MY FRIENDS TAB -->
+                <div id="myFriendsTab" class="friends-grid">
+                    <!-- Dynamically filled -->
+                </div>
+
+                <!-- FIND FRIENDS TAB -->
+                <div id="findFriendsTab" class="friends-grid hidden">
+                    <!-- Dynamically filled -->
+                </div>
+
+                <!-- FRIEND REQUESTS TAB -->
+                <div id="requestsTab" class="friends-grid hidden">
+                    <!-- Dynamically filled -->
+                </div>
+            </section>
+
+            <!-- LEADERBOARD SECTION -->
+            <section class="leaderboard-section" id="leaderboard">
+                <div class="section-header">
+                    <h2 class="section-title">Global Leaderboard 🏆</h2>
+                    <p class="section-subtitle">Top performers this month - Can you beat them?</p>
+                </div>
+
+                <div class="leaderboard-container" id="leaderboardContainer">
+                    <!-- Dynamically filled -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ========================================
+        // API CONFIGURATION
+        // ========================================
+        const API_BASE_URL = '/api';
+
+        // ========================================
+        // GLOBAL STATE
+        // ========================================
+        let currentUser = null;
+        let allUsers = [];
+        let myFriends = [];
+        let friendRequests = [];
+        let suggestedFriends = [];
+
+        // ========================================
+        // EXERCISE & DIET RECOMMENDATIONS DATABASE
+        // ========================================
+        const recommendations = {
+            'lose-weight': {
+                exercises: [
+                    '🏃 30 min Cardio (Running/Cycling) - 5 days/week',
+                    '🔥 HIIT Training - 20 min, 3 days/week',
+                    '🚶 Daily 10,000 steps',
+                    '🏋️ Light Strength Training - 2 days/week',
+                    '🧘 Yoga/Stretching - 15 min daily'
+                ],
+                diet: [
+                    '🥗 High protein, low carb meals',
+                    '💧 Drink 3-4 liters of water daily',
+                    '🍎 5 servings of fruits & vegetables',
+                    '🚫 Avoid processed foods & sugar',
+                    '⏰ Intermittent fasting (16:8)',
+                    '🥑 Healthy fats: nuts, avocado, olive oil'
+                ],
+                tips: [
+                    '📊 Track your calories with MyFitnessPal',
+                    '😴 Get 7-8 hours of quality sleep',
+                    '📸 Take progress photos weekly',
+                    '🎯 Set realistic weekly goals',
+                    '🙌 Celebrate small victories'
+                ]
+            },
+            'build-muscle': {
+                exercises: [
+                    '💪 Compound lifts: Squat, Deadlift, Bench Press',
+                    '🏋️ Progressive overload - 4-5 days/week',
+                    '🎯 Target 8-12 reps per set',
+                    '⏱️ Rest 48-72 hours between muscle groups',
+                    '🔥 Focus on form over weight'
+                ],
+                diet: [
+                    '🍗 High protein: 1.6-2.2g per kg body weight',
+                    '🍚 Complex carbs: rice, oats, sweet potato',
+                    '🥚 Eat 5-6 meals throughout the day',
+                    '💪 Post-workout protein shake',
+                    '🥩 Lean meats: chicken, fish, turkey',
+                    '🌰 Healthy fats for hormone production'
+                ],
+                tips: [
+                    '📈 Track your lifts and progressively increase',
+                    '😴 Muscle grows during rest - prioritize sleep',
+                    '💊 Consider creatine supplementation',
+                    '📸 Measure progress with photos & measurements',
+                    '🧘 Don\'t skip warm-up and cool-down'
+                ]
+            },
+            'get-fit': {
+                exercises: [
+                    '🏃 Mix of cardio & strength - 5 days/week',
+                    '🏊 Swimming - 2 days/week',
+                    '🚴 Cycling - 30 min, 3 days/week',
+                    '🤸 Bodyweight exercises: push-ups, squats, planks',
+                    '🧘 Flexibility training - daily stretching'
+                ],
+                diet: [
+                    '⚖️ Balanced meals with protein, carbs, fats',
+                    '🥗 Colorful plate - variety of vegetables',
+                    '💧 Stay hydrated - 2-3 liters daily',
+                    '🍎 Healthy snacks: fruits, nuts, yogurt',
+                    '🚫 Limit alcohol and junk food',
+                    '🥘 Home-cooked meals over takeout'
+                ],
+                tips: [
+                    '🎯 Start slow and build consistency',
+                    '👥 Find a workout buddy for accountability',
+                    '📱 Use fitness apps to track progress',
+                    '🎵 Create an energizing playlist',
+                    '🏆 Reward yourself for milestones'
+                ]
+            },
+            'increase-stamina': {
+                exercises: [
+                    '🏃 Long-distance running - 3-4 days/week',
+                    '🚴 Cycling - gradually increase duration',
+                    '⛰️ Interval training on incline',
+                    '🏊 Swimming for full-body endurance',
+                    '⏱️ Tempo runs - sustained effort'
+                ],
+                diet: [
+                    '🍝 Complex carbs for sustained energy',
+                    '🍌 Pre-workout: banana or oatmeal',
+                    '💧 Electrolyte drinks during long sessions',
+                    '🥜 Nuts and seeds for energy',
+                    '🐟 Omega-3 rich foods for recovery',
+                    '🍠 Sweet potatoes for glycogen stores'
+                ],
+                tips: [
+                    '📊 Gradually increase distance/time by 10%',
+                    '😮‍💨 Practice breathing techniques',
+                    '🧘 Incorporate active recovery days',
+                    '⏱️ Monitor heart rate zones',
+                    '🎧 Use music to maintain pace'
+                ]
+            },
+            'tone-body': {
+                exercises: [
+                    '🏋️ High-rep, low-weight resistance training',
+                    '🤸 Pilates - 3 days/week',
+                    '🏃 Light cardio - 20-30 min daily',
+                    '🧘 Yoga for flexibility & toning',
+                    '💪 Bodyweight circuits'
+                ],
+                diet: [
+                    '🥗 Lean protein in every meal',
+                    '🥦 High fiber vegetables',
+                    '💧 Green tea for metabolism boost',
+                    '🍇 Berries for antioxidants',
+                    '🚫 Reduce sodium to avoid bloating',
+                    '🥑 Healthy fats in moderation'
+                ],
+                tips: [
+                    '📏 Take body measurements weekly',
+                    '💪 Focus on muscle definition exercises',
+                    '🎯 Consistency over intensity',
+                    '📸 Progress photos from all angles',
+                    '⚖️ Don\'t obsess over the scale'
+                ]
+            }
+        };
+
+        // ========================================
+        // SAMPLE DATA
+        // ========================================
+        async function initializeSampleData() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/users`);
+                const data = await response.json();
+                if (data.success) {
+                    allUsers = data.users.map(u => ({
+                        ...u,
+                        id: u._id,
+                        avatar: u.name ? u.name.charAt(0).toUpperCase() : 'U'
+                    }));
+                    // Set default friends and requests for demo (empty initially)
+                    myFriends = [];
+                    friendRequests = [];
+                    suggestedFriends = allUsers.slice(0, 4);
+                }
+            } catch (error) {
+                console.log('API not available, using fallback data');
+                // Fallback to local data if API is not available
+                allUsers = [
+                    { id: 1, name: 'John Doe', email: 'john@example.com', avatar: 'J', workouts: 12, streak: 15, points: 1250 },
+                    { id: 2, name: 'Sarah Johnson', email: 'sarah@example.com', avatar: 'S', workouts: 45, streak: 30, points: 3200 },
+                    { id: 3, name: 'Mike Wilson', email: 'mike@example.com', avatar: 'M', workouts: 38, streak: 22, points: 2800 },
+                    { id: 4, name: 'Emma Davis', email: 'emma@example.com', avatar: 'E', workouts: 52, streak: 35, points: 3800 },
+                    { id: 5, name: 'Alex Turner', email: 'alex@example.com', avatar: 'A', workouts: 28, streak: 18, points: 2100 }
+                ];
+                myFriends = [allUsers[1], allUsers[2]];
+                friendRequests = [allUsers[3], allUsers[4]];
+                suggestedFriends = [];
+            }
+        }
+
+        // ========================================
+        // AUTH FUNCTIONS
+        // ========================================
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const toggleLink = document.getElementById('toggleLink');
+        const toggleText = document.getElementById('toggleText');
+        const authSubtitle = document.getElementById('authSubtitle');
+
+        toggleLink.addEventListener('click', () => {
+            if (loginForm.classList.contains('hidden')) {
+                // Switch to login
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                toggleText.textContent = "Don't have an account?";
+                toggleLink.textContent = "Sign Up";
+                authSubtitle.textContent = "Welcome back! Login to continue your journey.";
+            } else {
+                // Switch to signup
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                toggleText.textContent = "Already have an account?";
+                toggleLink.textContent = "Login";
+                authSubtitle.textContent = "Start your fitness journey today!";
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const user = { ...data.user, id: data.user._id };
+                    login(user);
+                } else {
+                    showNotification(data.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                // Fallback for demo mode
+                console.log('API not available, using demo login');
+                let user = allUsers.find(u => u.email === email);
+                if (!user && allUsers.length > 0) {
+                    user = allUsers[0];
+                }
+                if (user) login(user);
+                else showNotification('Login failed', 'error');
+            }
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const weight = document.getElementById('signupWeight').value;
+            const goal = document.getElementById('signupGoal').value;
+            const bodyType = document.getElementById('signupBodyType').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, weight, goal, bodyType })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const user = { ...data.user, id: data.user._id };
+                    allUsers.push(user);
+                    login(user);
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                // Fallback for demo mode
+                console.log('API not available, using local registration');
+                const newUser = {
+                    id: Date.now(),
+                    name, email,
+                    avatar: name.charAt(0).toUpperCase(),
+                    weight, goal, bodyType,
+                    workouts: 0, streak: 0, points: 0
+                };
+                allUsers.push(newUser);
+                login(newUser);
+            }
+        });
+
+        function login(user) {
+            currentUser = user;
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+            
+            // Update user info in header
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userAvatar').textContent = user.avatar;
+            
+            // Update welcome message
+            document.getElementById('welcomeTitle').textContent = `Welcome back, ${user.name}! 🔥`;
+            
+            // Update stats
+            document.getElementById('totalChallenges').textContent = user.workouts || 12;
+            document.getElementById('currentStreak').textContent = user.streak || 15;
+            document.getElementById('totalPoints').textContent = user.points || 1250;
+
+            // Load personalized recommendations
+            loadRecommendations(user.goal || 'get-fit');
+
+            // Load friends data
+            renderFriends();
+            renderSuggestedFriends();
+            renderFriendRequests();
+            renderLeaderboard();
+
+            showNotification(`Welcome back, ${user.name}! 🎉`, 'success');
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('appContainer').classList.remove('active');
+            
+            // Clear forms
+            loginForm.reset();
+            signupForm.reset();
+            
+            showNotification('Logged out successfully! 👋', 'success');
+        }
+
+        // ========================================
+        // RECOMMENDATIONS
+        // ========================================
+        function loadRecommendations(goal) {
+            const plan = recommendations[goal] || recommendations['get-fit'];
+            
+            const exerciseList = document.getElementById('exerciseList');
+            const dietList = document.getElementById('dietList');
+            const tipsList = document.getElementById('tipsList');
+
+            exerciseList.innerHTML = plan.exercises.map(ex => `<li>${ex}</li>`).join('');
+            dietList.innerHTML = plan.diet.map(diet => `<li>${diet}</li>`).join('');
+            tipsList.innerHTML = plan.tips.map(tip => `<li>${tip}</li>`).join('');
+        }
+
+        // ========================================
+        // FRIENDS SYSTEM
+        // ========================================
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Hide all tabs
+            document.getElementById('myFriendsTab').classList.add('hidden');
+            document.getElementById('findFriendsTab').classList.add('hidden');
+            document.getElementById('requestsTab').classList.add('hidden');
+
+            // Show selected tab
+            if (tab === 'my-friends') {
+                document.getElementById('myFriendsTab').classList.remove('hidden');
+            } else if (tab === 'find-friends') {
+                document.getElementById('findFriendsTab').classList.remove('hidden');
+            } else if (tab === 'requests') {
+                document.getElementById('requestsTab').classList.remove('hidden');
+            }
+        }
+
+        function renderFriends() {
+            const container = document.getElementById('myFriendsTab');
+            container.innerHTML = myFriends.map(friend => `
+                <div class="friend-card">
+                    <div class="friend-header">
+                        <div class="friend-avatar">${friend.avatar}</div>
+                        <div class="friend-info">
+                            <h4>${friend.name}</h4>
+                            <div class="friend-status">🟢 Active Now</div>
+                        </div>
+                    </div>
+                    <div class="friend-stats">
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.workouts}</span>
+                            <span class="friend-stat-label">Workouts</span>
+                        </div>
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.streak}</span>
+                            <span class="friend-stat-label">Streak</span>
+                        </div>
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.points}</span>
+                            <span class="friend-stat-label">Points</span>
+                        </div>
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${Math.floor(Math.random() * 5) + 1}h</span>
+                            <span class="friend-stat-label">This Week</span>
+                        </div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-small btn-add-friend" onclick="viewProfile(${friend.id})">👤 View Profile</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSuggestedFriends() {
+            const container = document.getElementById('findFriendsTab');
+            container.innerHTML = suggestedFriends.map(friend => `
+                <div class="friend-card">
+                    <div class="friend-header">
+                        <div class="friend-avatar">${friend.avatar}</div>
+                        <div class="friend-info">
+                            <h4>${friend.name}</h4>
+                            <div class="friend-status">Suggested for you</div>
+                        </div>
+                    </div>
+                    <div class="friend-stats">
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.workouts}</span>
+                            <span class="friend-stat-label">Workouts</span>
+                        </div>
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.streak}</span>
+                            <span class="friend-stat-label">Streak</span>
+                        </div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-small btn-add-friend" onclick="sendFriendRequest(${friend.id})">➕ Add Friend</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFriendRequests() {
+            const container = document.getElementById('requestsTab');
+            document.getElementById('requestCount').textContent = `(${friendRequests.length})`;
+            
+            container.innerHTML = friendRequests.map(friend => `
+                <div class="friend-card">
+                    <div class="friend-header">
+                        <div class="friend-avatar">${friend.avatar}</div>
+                        <div class="friend-info">
+                            <h4>${friend.name}</h4>
+                            <div class="friend-status">Wants to connect</div>
+                        </div>
+                    </div>
+                    <div class="friend-stats">
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.workouts}</span>
+                            <span class="friend-stat-label">Workouts</span>
+                        </div>
+                        <div class="friend-stat">
+                            <span class="friend-stat-value">${friend.streak}</span>
+                            <span class="friend-stat-label">Streak</span>
+                        </div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="btn-small btn-accept" onclick="acceptFriendRequest(${friend.id})">✓ Accept</button>
+                        <button class="btn-small btn-reject" onclick="rejectFriendRequest(${friend.id})">✗ Decline</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function sendFriendRequest(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (user) {
+                suggestedFriends = suggestedFriends.filter(f => f.id !== userId);
+                showNotification(`Friend request sent to ${user.name}! 🎉`, 'success');
+                renderSuggestedFriends();
+            }
+        }
+
+        function acceptFriendRequest(userId) {
+            const user = friendRequests.find(u => u.id === userId);
+            if (user) {
+                myFriends.push(user);
+                friendRequests = friendRequests.filter(f => f.id !== userId);
+                showNotification(`You're now friends with ${user.name}! 🎉`, 'success');
+                renderFriends();
+                renderFriendRequests();
+            }
+        }
+
+        function rejectFriendRequest(userId) {
+            const user = friendRequests.find(u => u.id === userId);
+            friendRequests = friendRequests.filter(f => f.id !== userId);
+            showNotification(`Friend request declined`, 'error');
+            renderFriendRequests();
+        }
+
+        function viewProfile(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (user) {
+                showNotification(`Opening ${user.name}'s profile...`, 'success');
+            }
+        }
+
+        // ========================================
+        // LEADERBOARD
+        // ========================================
+        function renderLeaderboard() {
+            const sorted = [...allUsers].sort((a, b) => b.points - a.points);
+            const container = document.getElementById('leaderboardContainer');
+            
+            container.innerHTML = sorted.map((user, index) => {
+                const rank = index + 1;
+                let rankClass = '';
+                let badge = '';
+                
+                if (rank === 1) {
+                    rankClass = 'gold';
+                    badge = '<span class="leader-badge">👑 LEADER</span>';
+                } else if (rank === 2) {
+                    rankClass = 'silver';
+                } else if (rank === 3) {
+                    rankClass = 'bronze';
+                }
+                
+                return `
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank ${rankClass}">${rank}</div>
+                        <div class="leaderboard-avatar">${user.avatar}</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">${user.name}</div>
+                            <div style="color: var(--text-gray); font-size: 0.9rem;">
+                                ${user.workouts} workouts • ${user.streak} day streak
+                            </div>
+                        </div>
+                        <div class="leaderboard-score">${user.points} pts</div>
+                        ${badge}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ========================================
+        // UTILITY FUNCTIONS
+        // ========================================
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #00ff9d, #00d4ff)' : 'linear-gradient(135deg, #ff0080, #ff6b35)'};
+                color: ${type === 'success' ? '#0a0e27' : '#ffffff'};
+                padding: 1.5rem 2rem;
+                border-radius: 15px;
+                font-weight: 700;
+                z-index: 10000;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+                animation: slideInRight 0.5s ease-out;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease-out';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========================================
+        // NUTRITION CALCULATOR
+        // ========================================
+        const foodSearch = document.getElementById("foodSearch");
+const searchBtn = document.getElementById("searchBtn");
+const nutritionResults = document.getElementById("nutritionResults");
+const nutritionLoading = document.getElementById("nutritionLoading");
+const nutritionError = document.getElementById("nutritionError");
+
+// Enter key support
+foodSearch.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    searchBtn.click();
+  }
+});
+
+searchBtn.addEventListener("click", async () => {
+  const query = foodSearch.value.trim();
+  if (!query) return;
+
+  // UI loading state
+  searchBtn.disabled = true;
+  nutritionResults.classList.remove("active");
+  nutritionError.classList.remove("active");
+  nutritionLoading.classList.add("active");
+
+  try {
+    const response = await fetch(
+      `/api/nutrition?query=${encodeURIComponent(query)}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Backend API failed");
+    }
+
+    const data = await response.json();
+
+    if (!data.items || data.items.length === 0) {
+      throw new Error("No food data found");
+    }
+
+    const totals = data.items.reduce(
+      (acc, item) => {
+        acc.calories += item.calories || 0;
+        acc.protein += item.protein_g || 0;
+        acc.carbs += item.carbohydrates_total_g || 0;
+        acc.fat += item.fat_total_g || 0;
+        acc.fiber += item.fiber_g || 0;
+        return acc;
+      },
+      { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 }
+    );
+
+    nutritionResults.innerHTML = `
+      <p>🔥 Calories: ${totals.calories.toFixed(2)}</p>
+      <p>🥩 Protein: ${totals.protein.toFixed(2)} g</p>
+      <p>🍞 Carbs: ${totals.carbs.toFixed(2)} g</p>
+      <p>🧈 Fat: ${totals.fat.toFixed(2)} g</p>
+      <p>🥦 Fiber: ${totals.fiber.toFixed(2)} g</p>
+    `;
+
+    nutritionResults.classList.add("active");
+
+  } catch (error) {
+    console.error(error.message);
+    nutritionError.classList.add("active");
+  } finally {
+    nutritionLoading.classList.remove("active");
+    searchBtn.disabled = false;
+  }
+});
+    </script>
+</body>
+</html>
